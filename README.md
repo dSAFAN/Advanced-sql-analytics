@@ -1,6 +1,6 @@
 # Advanced SQL Analytics & Exploratory Data Analysis (EDA)
 
-## 📌 Project Overview
+## 📊 Project Overview
 This project focuses on **Advanced Data Analytics** and **Business Intelligence** reporting using SQL. 
 
 Unlike typical projects that start with raw CSV ingestion, this project simulates a real-world **Data Analyst** workflow by connecting directly to the **Gold Layer** of a pre-built Data Warehouse. The goal was to bypass the ETL "plumbing" and focus purely on deriving actionable business insights, solving complex business questions, and optimizing query performance for reporting.
@@ -55,6 +55,7 @@ Unlike typical projects that start with raw CSV ingestion, this project simulate
     * **Data Modeling:** Working with Fact and Dimension tables (Star Schema).
     * **CTEs (Common Table Expressions):** For breaking down complex logic into readable steps.
     * **Data Segmentation:** Using `CASE WHEN` logic to create dynamic customer/product groups.
+* **Python (Pandas & Matplotlib):** Used for statistical auditing and data visualization of SQL outputs.
 
 ---
 
@@ -66,10 +67,21 @@ Unlike typical projects that start with raw CSV ingestion, this project simulate
 
 ---
 
-## 📊 Key Insights (Examples)
-* **Customer Segmentation:** Identified key customer groups (VIP vs. Occasional) using RFM analysis.
-* **Sales Trends:** Detected a seasonal spike in sales during Q4, driven primarily by the 'Electronics' category.
-* **Pareto Principle:** Discovered that top 20% of products contribute to roughly 80% of total revenue.
+## 📈 Python Verification & Visualization
+To ensure data accuracy, query results were exported to Python (Pandas) for statistical verification and visualization.
+
+### 1. Revenue Segmentation
+**Insight:** The "VIP" segment contributes **36.7%** of total revenue, despite being smaller in volume than the "New" segment.
+![Revenue Share](visuals/viz_revenue_share_final.png)
+
+### 2. Customer Age Demographics
+**Insight:** Validated the age distribution, identifying a normal distribution peaking at 45-55 years.
+*(Note: Python analysis detected and removed 0.1% of outlier records with Age > 100 during the audit process).*
+![Age Distribution](visuals/viz_age_distribution.png)
+
+### 3. Product Pareto Analysis
+**Insight:** A clear Pareto distribution was found—**Road Bikes** and **Mountain Bikes** drive >80% of revenue, identifying them as critical inventory priorities.
+![Top Products](visuals/viz_top_products.png)
 
 ---
 
